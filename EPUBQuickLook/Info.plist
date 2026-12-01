@@ -11,6 +11,31 @@
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundleVersion</key><string>1</string>
 
+  <key>UTImportedTypeDeclarations</key>
+  <array>
+    <dict>
+      <key>UTTypeIdentifier</key><string>com.amazon.mobi-ebook</string>
+      <key>UTTypeDescription</key><string>Kindle MOBI eBook</string>
+      <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key>
+      <dict><key>public.filename-extension</key><array><string>mobi</string><string>prc</string><string>azw</string></array></dict>
+    </dict>
+    <dict>
+      <key>UTTypeIdentifier</key><string>com.amazon.azw3-ebook</string>
+      <key>UTTypeDescription</key><string>Kindle AZW3 eBook</string>
+      <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key>
+      <dict><key>public.filename-extension</key><array><string>azw3</string></array></dict>
+    </dict>
+    <dict>
+      <key>UTTypeIdentifier</key><string>org.comicbook.cbz</string>
+      <key>UTTypeDescription</key><string>Comic Book Archive (CBZ)</string>
+      <key>UTTypeConformsTo</key><array><string>public.zip-archive</string></array>
+      <key>UTTypeTagSpecification</key>
+      <dict><key>public.filename-extension</key><array><string>cbz</string></array></dict>
+    </dict>
+  </array>
+
   <key>NSExtension</key>
   <dict>
     <key>NSExtensionAttributes</key>
@@ -19,6 +44,10 @@
       <array>
         <string>org.idpf.epub-container</string>
         <string>com.apple.ibooks.epub</string>
+        <string>com.amazon.mobi-ebook</string>
+        <string>com.amazon.azw3-ebook</string>
+        <string>org.comicbook.cbz</string>
+        <string>cx.c3.cbz-archive</string>
       </array>
     </dict>
     <key>NSExtensionPointIdentifier</key>

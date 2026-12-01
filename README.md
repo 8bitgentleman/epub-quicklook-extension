@@ -5,9 +5,11 @@ A macOS Quick Look extension that previews `.epub` books right in Finder. Fully 
 ![screenshot](docs/screenshot.png)
 
 ## Features
-- View-based Quick Look using WKWebView
-- Works with zipped `.epub` and bundle-style `com.apple.ibooks.epub`
-- Dark Mode-friendly CSS
+- Landscape metadata card: cover, title, authors, and description (no full-book render, so previews are instant)
+- Calibre-aware: series, rating, custom columns, and tags (shown as chips)
+- File size and chapter count; clickable URL identifiers open in your browser
+- Supports `.epub`, `.mobi`/`.azw`/`.azw3`/`.prc` and `.cbz`
+- Dark Mode-friendly, JavaScript disabled, no network access
 
 ## Requirements
 - macOS 12+
