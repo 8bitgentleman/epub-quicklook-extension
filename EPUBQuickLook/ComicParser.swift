@@ -30,18 +30,15 @@ enum ComicParser {
         meta.sectionLabel = "pages"
 
         if let first = pages.first {
-            var data = Data()
-            _ = try? archive.extract(first) { data.append($0) }
-            if !data.isEmpty {
+            if let data = archive.boundedData(of: first), !data.isEmpty {
                 meta.coverData = data
                 meta.coverMime = imageExtensions[(first.path as NSString).pathExtension.lowercased()]
             }
         }
 
         if let info = archive.first(where: { ($0.path as NSString).lastPathComponent.lowercased() == "comicinfo.xml" }) {
-            var data = Data()
-            _ = try? archive.extract(info) { data.append($0) }
-            if let doc = try? XMLDocument(data: data, options: [.nodeLoadExternalEntitiesNever]) {
+            if let data = archive.boundedData(of: info, limit: 1024 * 1024),
+               let doc = try? XMLDocument(data: data, options: [.nodeLoadExternalEntitiesNever]) {
                 func value(_ name: String) -> String? {
                     let s = (try? doc.nodes(forXPath: "/ComicInfo/\(name)"))?.first?.stringValue?
                         .trimmingCharacters(in: .whitespacesAndNewlines)

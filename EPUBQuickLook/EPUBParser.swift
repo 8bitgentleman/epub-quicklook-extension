@@ -70,13 +70,7 @@ private struct ZipSource: EPUBSource {
 
     func data(at path: String) -> Data? {
         guard let entry = archive[path] else { return nil }
-        var out = Data()
-        do {
-            _ = try archive.extract(entry) { out.append($0) }
-        } catch {
-            return nil
-        }
-        return out
+        return archive.boundedData(of: entry)
     }
 
     func firstPath(withExtension ext: String) -> String? {
@@ -324,5 +318,24 @@ final class EPUBParser {
         s = s.replacingOccurrences(of: "[ \\t]+", with: " ", options: .regularExpression)
         s = s.replacingOccurrences(of: "\\s*\\n\\s*\\n\\s*", with: "\n\n", options: .regularExpression)
         return s.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}
+
+extension Archive {
+    /// Extracts an entry into memory, refusing anything over `limit` bytes. Checks both the declared
+    /// size and the bytes actually produced, so a zip bomb with a lying header can't exhaust memory.
+    func boundedData(of entry: Entry, limit: Int = 16 * 1024 * 1024) -> Data? {
+        guard entry.uncompressedSize <= UInt64(limit) else { return nil }
+        struct TooLarge: Error {}
+        var out = Data()
+        do {
+            _ = try extract(entry) { chunk in
+                out.append(chunk)
+                if out.count > limit { throw TooLarge() }
+            }
+        } catch {
+            return nil
+        }
+        return out
     }
 }
